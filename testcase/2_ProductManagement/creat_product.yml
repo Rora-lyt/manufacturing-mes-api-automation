@@ -1,0 +1,23 @@
+-  name: 创建产品
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/productmanagement/product
+      method: post
+      json:
+        {
+           "name": "产品名称${get_random_number(1000,9999)}",
+           "model": "CPXH${get_random_number(1000,9999)}",
+           "shortNumber": "产品简号",
+           "remark": "备注"
+        }
+      headers:
+        X-Project: ${get_project_Authorization(x_project)}
+        Authorization: ${get_project_Authorization(Authorization)}
+   extract:
+      product_id: id
+      product_name: name
+      product_model: model
+      product_shortNumber: shortNumber
+      product_remark: remark
+   validate:
+      -  equals: {status_code: 200}

@@ -1,0 +1,10 @@
+-  name: 导入配方
+   base_url: ${get_base_url()}
+   request:
+      url: /api/v1/materialmanagement/billofmaterial/export
+      method: get
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}}
+   validate:
+   -  equals: {status_code: 200}

@@ -1,0 +1,14 @@
+-  name: 查询条码解析规则
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/barcodemanagement/barcodeanalysis?SkipCount=0&MaxResultCount=50
+      method: get
+      params:
+         SkipCount: 0
+         MaxResultCount: 50
+         Filter: 起止
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   validate:
+   -  equals: {status_code: 200}

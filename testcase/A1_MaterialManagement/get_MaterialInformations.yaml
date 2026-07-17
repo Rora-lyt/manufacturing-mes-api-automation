@@ -1,0 +1,12 @@
+-  name: 创建物料-批次料
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/materialmanagement/material?SkipCount=0&MaxResultCount=50
+      method: get
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   extract:
+       Material1_concurrencyStamp: concurrencyStamp.1
+   validate:
+   -  equals: {status_code: 200}

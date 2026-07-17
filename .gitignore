@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local secrets and runtime state
+config.yml
+extract.yml
+.env
+*.env
+
+# Logs and generated test reports
+log/
+logs/
+temp/
+reports/
+allure-results/
+allure-report/
+testcase/**/temp/
+
+# External test data and proprietary binary fixtures
+data/*
+!data/README.md
+*.cmsproj
+*.cmsbak
+*.xlsx
+*.xls
+
+# Local databases and credentials
+*.db
+*.sqlite
+*.pem
+*.pfx
+*.p12
+*.key

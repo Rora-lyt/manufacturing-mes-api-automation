@@ -1,0 +1,10 @@
+-  name: 场景1：工单下发成功，业务字段值正确下发
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /
+      method:
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   validate:
+   -  equals: {status_code: 200}

@@ -1,0 +1,12 @@
+-  name: 删除条码校验规则
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/barcodemanagement/barcodeverification
+      method: delete
+      json:
+        ["${get_extract_data(BarcodeVerificationRule2_ID)}"]
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   validate:
+   -  equals: {status_code: 200}

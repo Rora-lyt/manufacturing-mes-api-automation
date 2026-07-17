@@ -1,0 +1,12 @@
+-  name: 获取工序id
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/messuite/query/worksection?SkipCount=0&MaxResultCount=999
+      method: get
+      headers:
+            X-Project: ${get_project_Authorization(x_project)}
+            Authorization: ${get_project_Authorization(Authorization)}
+   extract:
+      worksection_id: id.2
+   validate:
+      - equals: { status_code: 200 }

@@ -1,0 +1,22 @@
+-  name: 编辑产品
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/productmanagement/product/${get_extract_data(product_id)}
+      method: put
+      json:
+        {
+          "sort": 1,
+          "formulaName": "",
+          "pocessRoutes": [ ],
+          "id": "${get_extract_data(product_id)}",
+          "name": "编辑${get_extract_data(product_name)}",
+          "model": "编辑${get_extract_data(product_model)}",
+          "shortNumber": "编辑${get_extract_data(product_shortNumber)}",
+          "remark": "编辑${get_extract_data(product_remark)}",
+          "extraProperties": { }
+        }
+      headers:
+        X-Project: ${get_project_Authorization(x_project)}
+        Authorization: ${get_project_Authorization(Authorization)}
+   validate:
+      -  equals: {status_code: 200}

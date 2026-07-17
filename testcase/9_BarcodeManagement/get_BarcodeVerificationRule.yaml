@@ -1,0 +1,15 @@
+-  name: 查询条码校验规则
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/barcodemanagement/barcodeverification?SkipCount=0&MaxResultCount=50
+      method: get
+      params:
+         SkipCount: 0
+         MaxResultCount: 50
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   extract:
+      BarcodeVerificationRule1_concurrencyStamp: concurrencyStamp
+   validate:
+   -  equals: {status_code: 200}

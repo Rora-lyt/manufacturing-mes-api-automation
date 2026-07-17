@@ -1,0 +1,32 @@
+-  name: 创建物料-用于删除
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/materialmanagement/material
+      method: post
+      json:
+        {
+           "name": "唯一料2",
+           "materialType": 1,
+           "unit": "个",
+           "remark": "唯一料1备注"
+        }
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   extract:
+      Material3_ID: id
+   validate:
+   -  equals: {status_code: 200}
+
+-  name: 删除物料
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/materialmanagement/material
+      method: delete
+      json:
+        ["${get_extract_data(Material3_ID)}"]
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   validate:
+   -  equals: {status_code: 200}

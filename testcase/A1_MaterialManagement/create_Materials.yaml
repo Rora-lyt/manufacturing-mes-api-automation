@@ -1,0 +1,39 @@
+-  name: 创建物料-批次料
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/materialmanagement/material
+      method: post
+      json:
+        {
+           "name": "批次料1",
+           "materialType": 0,
+           "unit": "个",
+           "remark": "批次料1备注"
+        }
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   extract:
+      Material1_ID: id
+   validate:
+   -  equals: {status_code: 200}
+
+-  name: 创建物料-唯一料
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/materialmanagement/material
+      method: post
+      json:
+        {
+           "name": "唯一料1",
+           "materialType": 1,
+           "unit": "个",
+           "remark": "唯一料1备注"
+        }
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   extract:
+      Material2_ID: id
+   validate:
+   -  equals: {status_code: 200}

@@ -1,0 +1,15 @@
+- name: 查询物料信息
+  base_url: ${get_base_url(cms_url)}
+  request:
+    url: /api/v1/materialmanagement/material?MaxResultCount=999&SkipCount=0&IncludeDetails=true
+    method: get
+    headers:
+      X-Project: ${get_project_Authorization(x_project)}
+      Authorization: ${get_extract_data(Authorization)}
+  extract:
+    Material2_ID: id.0
+    MaterialNumber2_ID: id.1
+    Material1_ID: id.2
+    MaterialNumber1_ID: id.3
+  validate:
+    - equals: {status_code: 200}

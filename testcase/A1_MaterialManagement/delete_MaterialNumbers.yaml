@@ -1,0 +1,33 @@
+-  name: 创建唯一物料编号-用于删除
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/materialmanagement/material/${get_extract_data(Material2_ID)}
+      method: post
+      json:
+        {
+          "name": "唯一料1",
+          "materialType": 1,
+          "code": "WL3-001",
+          "verificationBarcodeId": "${get_extract_data(BarcodeVerificationRule_ID)}"
+        }
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   extract:
+      MaterialNumber_delete_ID: id
+   validate:
+   -  equals: {status_code: 200}
+
+-  name: 删除物料编号
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/materialmanagement/material/${get_extract_data(Material2_ID)}
+      method: delete
+      json:
+        ["${get_extract_data(MaterialNumber_delete_ID)}"]
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   validate:
+   -  equals: {status_code: 200}
+

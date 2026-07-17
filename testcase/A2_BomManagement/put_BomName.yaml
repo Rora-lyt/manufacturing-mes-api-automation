@@ -1,0 +1,12 @@
+-  name: 编辑BOM名称
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/materialmanagement/billofmaterial/${get_extract_data(Product_ID)}
+      method: put
+      json:
+        {"bomName":"BOM1"}
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   validate:
+   -  equals: {status_code: 200}

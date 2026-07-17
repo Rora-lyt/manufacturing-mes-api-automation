@@ -1,0 +1,25 @@
+-  name: 编辑BOM
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/materialmanagement/billofmaterial/${get_extract_data(Product_ID)}/${get_extract_data(BOM_Material1_ID)}
+      method: put
+      json:
+        {
+          "id": "${get_extract_data(BOM_Material1_ID)}",
+          "order": 2,
+          "processId": "${get_extract_data(WorkSection1_ID)}",
+          "processName": "工序1",
+          "materialId": "${get_extract_data(Material1_ID)}",
+          "materialDetailId": "${get_extract_data(MaterialNumber1_ID)}",
+          "materialCode": "WL2-001",
+          "materialName": "批次料1-修改为唯一料",
+          "materialType": "唯一料",
+          "materialUnit": "个",
+          "dosage": "2",
+          "extraProperties": { }
+        }
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   validate:
+   -  equals: {status_code: 200}

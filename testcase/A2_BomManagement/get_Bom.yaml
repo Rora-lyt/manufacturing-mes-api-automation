@@ -1,0 +1,13 @@
+-  name: 创建BOM物料1
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/materialmanagement/billofmaterial/${get_extract_data(Product_ID)}?Filter=&processidfilter=&materialType=
+      method: get
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   extract:
+     BOM_Material1_ID: id.1
+     BOM_Material2_ID: id.0
+   validate:
+   -  equals: {status_code: 200}

@@ -1,0 +1,30 @@
+-  name: 修改物料
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/materialmanagement/material/${get_extract_data(Material1_ID)}
+      method: put
+      json:
+        {
+          "name": "批次料1-修改为唯一料",
+          "materialType": 1,
+          "materialTypeDisplay": "批次料",
+          "unit": "个",
+          "order": 0,
+          "remark": "批次料1备注-修改",
+          "materialDetails": [ {
+            "id": "${get_extract_data(MaterialNumber1_ID)}",
+            "code": "WL1-002",
+            "order": 1,
+            "verificationBarcode": "${get_extract_data(verificationBarcode)}",
+            "verificationBarcodeId": "${get_extract_data(verificationBarcodeId)}",
+            "extraProperties": { }
+          } ],
+          "concurrencyStamp": "${get_extract_data(Material1_concurrencyStamp)}",
+          "id": "${get_extract_data(Material1_ID)}",
+          "extraProperties": { }
+        }
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   validate:
+   -  equals: {status_code: 200}

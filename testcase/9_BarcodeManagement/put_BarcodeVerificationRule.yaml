@@ -1,0 +1,40 @@
+-  name: 修改条码校验规则
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/barcodemanagement/barcodeverification/${get_extract_data(BarcodeVerificationRule1_ID)}
+      method: put
+      json:
+        {
+          "verificationRule": 1,
+          "verificationType": null,
+          "name": "条码校验规则-解析条码段",
+          "isUsed": false,
+          "verificationRuleDisplay": "条码规则-分隔符号-自定义名称1;自定义名称2",
+          "verificationTypeDisplay": "产品型号校验、长度检验",
+          "barcodeLength": null,
+          "barcodeAnalysisId": "${get_extract_data(BarcodeRule_ID)}",
+          "barcodeAnalysisName": "${get_extract_data(BarcodeRule_Name)}",
+          "barcodeAnalysisDetails": [ {
+            "sort": 0,
+            "name": "自定义名称1",
+            "content": "AAA",
+            "digit": 3,
+            "verificationType": 1
+          }, {
+            "sort": 1,
+            "name": "自定义名称2",
+            "content": "BBB",
+            "digit": 3,
+            "verificationType": 0
+          } ],
+          "lastModificationTime": "2024-08-22T11:47:02.192955",
+          "remark": "备注略略略-编辑",
+          "concurrencyStamp": "${get_extract_data(BarcodeVerificationRule1_concurrencyStamp)}",
+          "id": "${get_extract_data(BarcodeVerificationRule1_ID)}",
+          "extraProperties": { }
+        }
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   validate:
+   -  equals: {status_code: 200}

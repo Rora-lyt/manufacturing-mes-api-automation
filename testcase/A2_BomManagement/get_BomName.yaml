@@ -1,0 +1,12 @@
+-  name: 创建BOM物料1
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: testcase/A2_BomManagement/get_BomName.yaml
+      method: get
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   extract:
+        ProductId: id.0
+   validate:
+   -  equals: {status_code: 200}

@@ -1,0 +1,165 @@
+-  name: 创建条码解析规则-分隔符号
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/barcodemanagement/barcodeanalysis
+      method: post
+      json:
+        {
+           "type": 0,
+           "name": "条码规则-分隔符号",
+           "codeDemo": "AAA-BBB",
+           "symbol": "-",
+           "barcodeAnalysisDetails": [ {
+              "name": "自定义名称1",
+              "content": "AAA",
+              "digit": 3,
+              "sort": 0,
+              "format": "",
+              "buildType": 0,
+              "bussinessObj": 0,
+              "bussinessID": 0,
+              "varName": "",
+              "extraProperties": { },
+              "creationTime": "2024-08-16T13:53:50.8999729+08:00",
+              "id_key": "row_42"
+           }, {
+              "name": "自定义名称2",
+              "content": "BBB",
+              "digit": 3,
+              "sort": 1,
+              "format": "",
+              "buildType": 0,
+              "bussinessObj": 0,
+              "bussinessID": 0,
+              "varName": "",
+              "extraProperties": { },
+              "creationTime": "2024-08-16T13:53:50.8999737+08:00",
+              "id_key": "row_43"
+           } ]
+        }
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   extract:
+      BarcodeRule_ID: id
+      BarcodeRule_Name: name
+   validate:
+   -  equals: {status_code: 200}
+
+-  name: 创建条码解析规则-起止符号
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/barcodemanagement/barcodeanalysis
+      method: post
+      json:
+        {
+           "type": 1,
+           "codeDemo": "AAA-BBBCCCDDD",
+           "startSymbol": "B",
+           "endSymbol": "D",
+           "name": "条码规则-起止符号",
+           "barcodeAnalysisDetails": [ {
+              "name": "自定义名称1",
+              "content": "AAA-",
+              "digit": 4,
+              "sort": 0,
+              "format": "",
+              "buildType": 0,
+              "bussinessObj": 0,
+              "bussinessID": 0,
+              "varName": "",
+              "extraProperties": { },
+              "creationTime": "2024-08-16T13:57:07.4225283+08:00",
+              "id_key": "row_44"
+           }, {
+              "name": "自定义名称2",
+              "content": "BBCCC",
+              "digit": 5,
+              "sort": 1,
+              "format": "",
+              "buildType": 0,
+              "bussinessObj": 0,
+              "bussinessID": 0,
+              "varName": "",
+              "extraProperties": { },
+              "creationTime": "2024-08-16T13:57:07.4225295+08:00",
+              "id_key": "row_45"
+           }, {
+              "name": "自定义名称3",
+              "content": "DD",
+              "digit": 2,
+              "sort": 2,
+              "format": "",
+              "buildType": 0,
+              "bussinessObj": 0,
+              "bussinessID": 0,
+              "varName": "",
+              "extraProperties": { },
+              "creationTime": "2024-08-16T13:57:07.4225301+08:00",
+              "id_key": "row_46"
+           } ]
+        }
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   validate:
+   -  equals: {status_code: 200}
+
+-  name: 创建条码解析规则-固定长度
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/barcodemanagement/barcodeanalysis
+      method: post
+      json:
+        {
+           "type": 2,
+           "name": "条码规则-固定长度",
+           "codeDemo": "AAABBBCCC",
+           "fixedLength": "3,3,3",
+           "barcodeAnalysisDetails": [ {
+              "name": "自定义名称1",
+              "content": "AAA",
+              "digit": 3,
+              "sort": 0,
+              "format": "",
+              "buildType": 0,
+              "bussinessObj": 0,
+              "bussinessID": 0,
+              "varName": "",
+              "extraProperties": { },
+              "creationTime": "2024-08-16T13:58:20.5264578+08:00",
+              "id_key": "row_47"
+           }, {
+              "name": "自定义名称2",
+              "content": "BBB",
+              "digit": 3,
+              "sort": 1,
+              "format": "",
+              "buildType": 0,
+              "bussinessObj": 0,
+              "bussinessID": 0,
+              "varName": "",
+              "extraProperties": { },
+              "creationTime": "2024-08-16T13:58:20.5264601+08:00",
+              "id_key": "row_48"
+           }, {
+              "name": "自定义名称3",
+              "content": "CCC",
+              "digit": 3,
+              "sort": 2,
+              "format": "",
+              "buildType": 0,
+              "bussinessObj": 0,
+              "bussinessID": 0,
+              "varName": "",
+              "extraProperties": { },
+              "creationTime": "2024-08-16T13:58:20.5264608+08:00",
+              "id_key": "row_49"
+           } ]
+        }
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   validate:
+   -  equals: {status_code: 200}
+

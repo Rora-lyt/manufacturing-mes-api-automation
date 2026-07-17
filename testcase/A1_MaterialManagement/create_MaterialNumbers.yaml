@@ -1,0 +1,54 @@
+-  name: 查询条码校验规则
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/messuite/query/barcodeverification?SkipCount=0&MaxResultCount=50
+      method: get
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   extract:
+      BarcodeVerificationRule_ID: id
+   validate:
+   -  equals: {status_code: 200}
+
+-  name: 创建批次物料编号
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/materialmanagement/material/${get_extract_data(Material1_ID)}
+      method: post
+      json:
+        {
+          "name": "批次料1",
+          "materialType": 0,
+          "code": "WL1-001",
+          "verificationBarcodeId": "${get_extract_data(BarcodeVerificationRule_ID)}"
+        }
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   extract:
+      MaterialNumber1_ID: id
+      verificationBarcode: verificationBarcode
+      verificationBarcodeId: verificationBarcodeId
+   validate:
+   -  equals: {status_code: 200}
+
+-  name: 创建唯一物料编号
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/materialmanagement/material/${get_extract_data(Material2_ID)}
+      method: post
+      json:
+        {
+          "name": "唯一料1",
+          "materialType": 1,
+          "code": "WL2-001",
+          "verificationBarcodeId": "${get_extract_data(BarcodeVerificationRule_ID)}"
+        }
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   extract:
+      MaterialNumber2_ID: id
+   validate:
+   -  equals: {status_code: 200}

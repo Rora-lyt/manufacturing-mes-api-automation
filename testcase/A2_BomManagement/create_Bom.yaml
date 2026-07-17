@@ -1,0 +1,41 @@
+-  name: 创建BOM物料1
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/materialmanagement/billofmaterial/${get_extract_data(Product_ID)}
+      method: post
+      json:
+        {
+          "processId": "${get_extract_data(WorkSection1_ID)}",
+          "materialDetailId": "${get_extract_data(MaterialNumber2_ID)}",
+          "materialName": "唯一料1",
+          "materialType": "唯一料",
+          "materialUnit": "个",
+          "dosage": "10",
+          "materialId": "${get_extract_data(Material2_ID)}"
+        }
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   validate:
+   -  equals: {status_code: 200}
+
+-  name: 创建BOM物料2
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/materialmanagement/billofmaterial/${get_extract_data(Product_ID)}
+      method: post
+      json:
+        {
+          "processId": "${get_extract_data(WorkSection2_ID)}",
+          "materialDetailId": "${get_extract_data(MaterialNumber2_ID)}",
+          "materialName": "唯一料1",
+          "materialType": "唯一料",
+          "materialUnit": "个",
+          "dosage": "10",
+          "materialId": "${get_extract_data(Material2_ID)}"
+        }
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   validate:
+   -  equals: {status_code: 200}

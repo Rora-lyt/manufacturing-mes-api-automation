@@ -1,0 +1,11 @@
+-  name: 添加sop
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/productmanagement/product/${get_extract_data(product_id)}/step
+      method: put
+
+      headers:
+        X-Project: ${get_project_Authorization(x_project)}
+        Authorization: ${get_project_Authorization(Authorization)}
+   validate:
+      -  equals: {status_code: 200}

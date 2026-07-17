@@ -1,0 +1,18 @@
+-  name: 查询工艺路线-获取工序id
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/messuite/query/processroutes
+      method: get
+      params:
+         SkipCount: 0
+         MaxResultCount: 999
+         productId: ${get_extract_data(Product_ID)}
+         includeDetails: false
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   extract:
+     WorkSection1_ID: id.0
+     WorkSection2_ID: id.1
+   validate:
+   -  equals: {status_code: 200}

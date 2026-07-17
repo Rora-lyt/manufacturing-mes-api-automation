@@ -1,0 +1,32 @@
+base:
+  siot_url: http://127.0.0.1:6700
+  cms_url: http://127.0.0.1:18000
+  base_url: http://127.0.0.1:18000
+
+tunnel:
+  device_ip: 127.0.0.1
+
+log:
+  log_name: logs_
+  log_level: info
+  log_format: '[%(asctime)s] %(filename)s->%(funcName)s line:%(lineno)d [%(levelname)s] %(message)s'
+
+project:
+  project_path: D:\path\to\your\mes-project
+  x_project: YOUR_PROJECT_ID
+  Authorization: YOUR_PROJECT_AUTHORIZATION
+
+mysql:
+  host: 127.0.0.1
+  port: 3306
+  user: YOUR_MYSQL_USER
+  passwd: YOUR_MYSQL_PASSWORD
+  database: YOUR_DATABASE
+  charset: utf8
+
+sqlserver:
+  DRIVER: SQL Server
+  host: 127.0.0.1
+  user: YOUR_SQLSERVER_USER
+  password: YOUR_SQLSERVER_PASSWORD
+  database: YOUR_DATABASE

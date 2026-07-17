@@ -1,0 +1,197 @@
+-  name: 查用户管理信息(清数据后)
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/authority/user?keyword=
+      method: get
+      headers:
+         Authorization: ${get_project_Authorization(Authorization)}
+         X-Project: ${get_extract_data(x_import_project)}
+   validate:
+      -  equals: {status_code: 200}
+      -  equals: {name: SuperAdmin}
+      -  not_equals: {userName: A}
+
+-  name: 查角色信息(清数据后)
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/authority/role
+      method: get
+      headers:
+         Authorization: ${get_project_Authorization(Authorization)}
+         X-Project: ${get_extract_data(x_import_project)}
+   validate:
+      -  equals: {status_code: 200}
+      -  equals: {name: Tourist}
+      -  not_equals: {name: 角色A}
+
+-  name: 查配方集(清数据后)
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/projectformulaset/get-all
+      method: get
+      headers:
+         Authorization: ${get_project_Authorization(Authorization)}
+         X-Project: ${get_extract_data(x_import_project)}
+   extract:
+      formula_0: id.0
+   validate:
+      -  equals: {status_code: 200}
+      -  equals: {name: 配方集1}
+
+-  name: 查配方集(还原后)
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/projectformulaset/get-all
+      method: get
+      headers:
+         Authorization: ${get_project_Authorization(Authorization)}
+         X-Project: ${get_extract_data(x_import_project)}
+   extract:
+      formula_collection_0: id.0
+   validate:
+      -  equals: {status_code: 200}
+      -  equals: {name: 配方集1}
+
+-  name: 查配方(清数据后)
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/runtimeformula/name/get-all?formulaSetId=${get_extract_data(formula_collection_0)}
+      method: get
+      headers:
+         Authorization: ${get_project_Authorization(Authorization)}
+         X-Project: ${get_extract_data(x_import_project)}
+   validate:
+      -  equals: {status_code: 200}
+      -  not_contain: name
+
+-  name: 查成分(清数据后)
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/runtimeformula/1/ingredient/get
+      method: get
+      headers:
+         Authorization: ${get_project_Authorization(Authorization)}
+         X-Project: ${get_extract_data(x_import_project)}
+   validate:
+      -  equals: {status_code: 500}
+      -  not_contain: name
+
+-  name: 查模块日志(清数据后)
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/log/modulelog?moduleKey=Unlimited&startTime=2024-06-24+00:00:00&stopTime=2024-06-24+23:59:59&keyWord=&first=true
+      method: get
+      headers:
+         Authorization: ${get_project_Authorization(Authorization)}
+         X-Project: ${get_extract_data(x_import_project)}
+   validate:
+      -  equals: {status_code: 200}
+      -  not_contain: name
+
+-  name: 查设备日志(清数据后)
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/log/devicelog?deviceKey=Unlimited&startTime=2024-06-24+00:00:00&stopTime=2024-06-24+23:59:59&keyWord=&first=true
+      method: get
+      headers:
+         Authorization: ${get_project_Authorization(Authorization)}
+         X-Project: ${get_extract_data(x_import_project)}
+   validate:
+      -  equals: {status_code: 200}
+      -  not_contain: name
+
+-  name: 查登录日志(清数据后)
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/log/loginlog?startTime=2024-06-24+00:00:00&stopTime=2024-06-24+23:59:59&keyWord=&first=true
+      method: get
+      headers:
+         Authorization: ${get_project_Authorization(Authorization)}
+         X-Project: ${get_extract_data(x_import_project)}
+   validate:
+      -  equals: {status_code: 200}
+      -  not_contain: name
+
+-  name: 查曲线组(清数据后)
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/trend/curvegroup?keyword=
+      method: get
+      headers:
+         Authorization: ${get_project_Authorization(Authorization)}
+         X-Project: ${get_extract_data(x_import_project)}
+   validate:
+      -  equals: {status_code: 200}
+      -  not_contain: name
+
+-  name: 查询历史数据(清数据后)
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/data/aggregate
+      method: post
+      json: {"dataSetId":"history","dimensions":[{"aliasName":"","fieldName":"0","sort":0,"timeFormat":"yyyy-MM-dd HH:mm:ss"}],"measures":[{"aliasName":"","fieldName":"23","mode":4,"dataFormat":0,"sort":0,"mergeType":0}],"filters":[],"total":true,"pageSize":10,"pageIndex":1,"limit":10000,"noAggregation":false,"noDimensions":false,"whereJson":"","historyRawData":false,"historyUseWindow":true,"windowUnit":0,"windowMethod":1,"windowValue":1}
+      headers:
+         X-Project: ${get_extract_data(x_import_project)}
+   validate:
+      -  equals: {status_code: 200}
+      -  not_contain: 记录时间
+
+-  name: 查询实时报警数据(清数据后)
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/data/original
+      method: post
+      json: {"dataSetId":"a9b66e92-6f83-44e3-ba02-ccbdb0f149c1","tableName":"报警管理-实时表","limit":500}
+      headers:
+         X-Project: ${get_extract_data(x_import_project)}
+   validate:
+      -  equals: {status_code: 200}
+      -  not_contain: _id
+
+-  name: 查询历史报警数据(清数据后)
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/data/original
+      method: post
+      json: {"dataSetId":"e342f0fa-977d-459a-97b2-f4fc4b36c7e4","tableName":"报警管理-历史表","limit":500}
+      headers:
+         X-Project: ${get_extract_data(x_import_project)}
+   validate:
+      -  equals: {status_code: 200}
+      -  not_contain: _id
+
+-  name: 查询数据（归档表-定时触发）(清数据后)
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/data/original
+      method: post
+      json:
+        {
+           "dataSetId": "134ea944-520d-4a18-b378-1b9f1d478f19",
+           "tableName": "归档表_定时触发",
+           "limit": 500
+        }
+      headers:
+         Content-Type: application/json;charset=UTF-8
+         X-Project: ${get_extract_data(x_import_project)}
+   validate:
+     - equals: { status_code: 200 }
+     - not_contain: A1
+
+-  name: 查询数据(实时聚合表)(清数据后)
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/data/original
+      method: post
+      json:
+        {
+           "dataSetId": "796d7b93-032a-440c-b0da-877c4fee1511",
+           "tableName": "实时聚合表",
+           "limit": 500
+        }
+      headers:
+         Content-Type: application/json;charset=UTF-8
+         X-Project: ${get_extract_data(x_import_project)}
+   validate:
+     - equals: {status_code: 200}
+     - not_contain: A1

@@ -1,0 +1,39 @@
+-  name: 条码解析-分隔符号
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/barcodemanagement/barcodeanalysis/analysis
+      method: get
+      params:
+        {"CodeDemo":"AAA-BBB","Type":"0","Symbol":"-"}
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   validate:
+   -  equals: {status_code: 200}
+
+-  name: 条码解析-起止符号
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/barcodemanagement/barcodeanalysis/analysis
+      method: get
+      params:
+        {"CodeDemo":"AAA-BBBCCCDDD","Type":"1","StartSymbol":"B","EndSymbol":"D"}
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   validate:
+   -  equals: {status_code: 200}
+
+-  name: 条码解析-固定长度
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/barcodemanagement/barcodeanalysis/analysis
+      method: get
+      params:
+        {"CodeDemo":"AAABBBCCC","Type":"2","FixedLength":"3,3,3"}
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   validate:
+   -  equals: {status_code: 200}
+

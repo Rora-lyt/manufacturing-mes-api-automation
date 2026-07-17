@@ -1,0 +1,54 @@
+-  name: 创建条码校验规则-解析条码段
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/barcodemanagement/barcodeverification
+      method: post
+      json:
+        {
+           "verificationRule": 1,
+           "verificationType": 1,
+           "barcodeAnalysisId": "${get_extract_data(BarcodeRule_ID)}",
+           "barcodeAnalysisName": "${get_extract_data(BarcodeRule_Name)}",
+           "name": "条码校验规则-解析条码段",
+           "remark": "备注略略略",
+           "barcodeAnalysisDetails": [ {
+              "sort": 0,
+              "name": "自定义名称1",
+              "content": "AAA",
+              "digit": 3,
+              "verificationType": 2
+           }, {
+              "sort": 1,
+              "name": "自定义名称2",
+              "content": "BBB",
+              "digit": 3,
+              "verificationType": 0
+           } ]
+        }
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   extract:
+     BarcodeVerificationRule1_ID: id
+   validate:
+   -  equals: {status_code: 200}
+
+-  name: 创建条码校验规则-长度校验
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/barcodemanagement/barcodeverification
+      method: post
+      json:
+        {
+          "verificationRule": 0,
+          "verificationType": 0,
+          "name": "条码校验规则-长度校验",
+          "barcodeLength": "5"
+        }
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   extract:
+      BarcodeVerificationRule2_ID: id
+   validate:
+   -  equals: {status_code: 200}

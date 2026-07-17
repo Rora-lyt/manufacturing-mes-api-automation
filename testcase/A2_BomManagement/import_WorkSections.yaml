@@ -1,0 +1,12 @@
+-  name: 导入工序列表
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/processmanagement/worksection/import
+      method: post
+      files:
+        file: ${get_project_path2()}\data\BOM\工序列表.xlsx
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   validate:
+   -  equals: {status_code: 200}

@@ -1,0 +1,55 @@
+-  name: 修改条码生成规则
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/barcodemanagement/barcodegeneration/${get_extract_data(BarcodeGenerationRule1_ID)}
+      method: put
+      json:
+        {
+          "name": "条码生成规则1",
+          "isUsed": false,
+          "barcodeGenerationDetails": [ {
+            "id": "${get_extract_data(BarcodeSection1_ID)}",
+            "generationType": 0,
+            "businessFieldCode": null,
+            "demo": "SL1",
+            "name": "条码段1-固定字符",
+            "sort": 1
+          }, {
+            "id": "${get_extract_data(BarcodeSection2_ID)}",
+            "generationType": 1,
+            "businessFieldCode": null,
+            "autoIncrementType": 3,
+            "carrySystemType": 0,
+            "demo": "XH001",
+            "name": "条码段2-按型号自增",
+            "sort": 2
+          }, {
+            "id": "${get_extract_data(BarcodeSection3_ID)}",
+            "variableId": 272,
+            "variableName": "条码生成规则变量",
+            "generationType": 2,
+            "businessFieldCode": null,
+            "demo": "ABC",
+            "name": "条码段3",
+            "sort": 3
+          }, {
+            "id": "${get_extract_data(BarcodeSection4_ID)}",
+            "generationType": 4,
+            "businessFieldCode": "CurrentWorkOrderCode",
+            "demo": "GD001",
+            "name": "当前工单号",
+            "sort": 4
+          } ],
+          "barcodeGenerationDetailsDisplay": "条码段1-固定字符/条码段2-按型号自增/条码段3/当前工单号",
+          "codeDemo": "SL1XH001ABCGD001",
+          "lastModificationTime": "2024-08-19T16:24:54.34273",
+          "remark": null,
+          "concurrencyStamp": "${get_extract_data(concurrencyStamp)}",
+          "id": "${get_extract_data(BarcodeGenerationRule1_ID)}",
+          "extraProperties": { }
+        }
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   validate:
+   -  equals: {status_code: 200}

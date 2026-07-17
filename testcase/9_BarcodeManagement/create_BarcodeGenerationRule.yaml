@@ -1,0 +1,91 @@
+-  name: 创建条码生成规则
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/barcodemanagement/barcodegeneration
+      method: post
+      json:
+        {
+           "barcodeGenerationDetails": [ {
+              "generationType": 0,
+              "demo": "SL",
+              "name": "条码段1-固定字符",
+              "sort": 1
+           }, {
+              "generationType": 1,
+              "autoIncrementType": 3,
+              "carrySystemType": 0,
+              "demo": "XH001",
+              "name": "条码段2-按型号自增",
+              "sort": 2
+           }, {
+              "variableId": 272,
+              "variableName": "条码生成规则变量",
+              "generationType": 2,
+              "demo": "ABC",
+              "name": "条码段3",
+              "sort": 3
+           }, {
+              "generationType": 4,
+              "businessFieldCode": "CurrentWorkOrderCode",
+              "demo": "GD001",
+              "name": "当前工单号",
+              "sort": 4
+           } ],
+           "codeDemo": "SLXH001ABCGD001",
+           "name": "条码生成规则1"
+        }
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   extract:
+      BarcodeGenerationRule1_ID: id.0
+      BarcodeSection1_ID: id.1
+      BarcodeSection2_ID: id.2
+      BarcodeSection3_ID: id.3
+      BarcodeSection4_ID: id.4
+   validate:
+   -  equals: {status_code: 200}
+
+-  name: 创建条码生成规则-用于删除
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/barcodemanagement/barcodegeneration
+      method: post
+      json:
+        {
+           "barcodeGenerationDetails": [ {
+              "generationType": 0,
+              "demo": "SL",
+              "name": "条码段1-固定字符",
+              "sort": 1
+           }, {
+              "generationType": 1,
+              "autoIncrementType": 3,
+              "carrySystemType": 0,
+              "demo": "XH001",
+              "name": "条码段2-按型号自增",
+              "sort": 2
+           }, {
+              "variableId": 272,
+              "variableName": "条码生成规则变量",
+              "generationType": 2,
+              "demo": "ABC",
+              "name": "条码段3",
+              "sort": 3
+           }, {
+              "generationType": 4,
+              "businessFieldCode": "CurrentWorkOrderCode",
+              "demo": "GD001",
+              "name": "当前工单号",
+              "sort": 4
+           } ],
+           "codeDemo": "SLXH001ABCGD001",
+           "name": "条码生成规则2"
+        }
+      headers:
+         X-Project: ${get_project_Authorization(x_project)}
+         Authorization: ${get_project_Authorization(Authorization)}
+   extract:
+      BarcodeGenerationRule2_ID: id.0
+   validate:
+   -  equals: {status_code: 200}

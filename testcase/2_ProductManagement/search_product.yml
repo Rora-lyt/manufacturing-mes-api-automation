@@ -1,0 +1,11 @@
+-  name: 查询产品
+   base_url: ${get_base_url(cms_url)}
+   request:
+      url: /api/v1/productmanagement/product?SkipCount=0&MaxResultCount=50&Filter=编辑
+      method: get
+      headers:
+        X-Project: ${get_project_Authorization(x_project)}
+        Authorization: ${get_project_Authorization(Authorization)}
+   validate:
+      -  equals: {status_code: 200}
+      -  equals: {"remark": "编辑备注"}

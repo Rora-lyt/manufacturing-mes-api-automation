@@ -1,0 +1,91 @@
+接口自动化测试框架文件编写规则
+1.必须有的四个一级关键字：name,base_url,request,validate
+
+2.在request一级关键字下必须包括两个二级关键字：method，url
+
+3.传参方式：在request一级关键字下，通过二级关键字传参：
+    如果是get请求，通过params传参
+    如果是post请求：
+        传json格式，通过json关键传参
+        传表单格式，通过data关键传参
+        传文件格式，通过files关键字传参
+
+4.接口关联，须使用一级关键字：extract，格式如下：
+    extract：
+        保存名称：提取字段
+    提供四种提取方式：
+        1).json提取方式
+            extract:
+                name: access_token
+        2).正则表达式提取方式
+            extract:
+                name: '"key":"(.*?)"'
+        3).list提取
+            extract:
+                name: id.0
+            (根据索引提取)
+        4).响应体是string，提取所有文本：
+            extract:
+                name: content
+        5).dict提取：
+            包含列表提取：字段名.索引   originalId.0 （遍历所有originalId值并取第一个）
+            纯字段提取： 字段名        originalId
+            extract:
+                name: originalId.0
+            extract:
+                name: originalId
+
+5.热加载，当yaml需要使用动态参数时，可在debug_talk.py文件中写调用方法。
+（注意：传参时，根据所需类型进行强转），如：
+    #获取随机数的方法
+    def get_random_number(self,min,max):
+        return random.randint(int(min),int(max))
+    引用格式：${函数名(参数1,参数2)}
+6.断言：
+    1)实际值等于预期值,关键字：equals
+        用法: equals: {status_code: 200}
+        特列: equals: {content: "文本1"},取响应体等于预期值
+    2)实际值不等于预期值,关键字：not_equals
+        用法: not_equals: {name: aa}
+    3)响应体包含该字段,关键字：contains
+        用法: contains: user
+    4)响应体不包含该字段,关键字：not_contain
+    5)实际值大于预期值,关键字：greater_than
+        用法: greater_than: {A1: 10}
+    6)字符串长度大于预期值,关键字：length_greater_than
+        用法: length_greater_than: {HOUR1: 0}
+    注意：
+        1)引用csv文件数据：需加引号，如：-  equals: {data: '$csv{tagvalue}'}
+        2)仅支持返回数据是json或列表格式，嵌套类型不支持，如列表嵌套字典，字典嵌套列表
+
+7.数据驱动：关键字parameters,使用csv文件存储数据
+    yaml写法：
+        parameters:
+            name1-name2: data/get_caate_node.csv
+    csv文件写法：
+        name1,name2
+        创建工程1,test88
+        创建工程2,test99
+    引用：
+        1) $csv{name1}
+        2) 由于读取csv默认返回是字符串类型，需转类型，函数：ddt{{数值/动态参数}}，支持如下类型的转换
+            1. 将字符串的true、false转为bool类型的True和False
+            2. 将空或null 转为 None （csv直接写入""）
+            3. 将带小数点的数值自动转为 浮点数
+            4. 将字符类数值 转为 数值型
+
+8.日志监控，异常处理以及基础路径的设置
+
+9、报错汇总：
+    1. 读取yaml文件报：expected ',' or '}', but got '{'
+       解决方式：格式异常，需改为yaml格式
+
+10、典型示例：
+    1）上传文件：testcase/A3_9_API_Interconnection/import_apilist.yml，导入api接口
+                testcase/A3_9_API_Interconnection/create_tunnel.yml，导入变量
+    2）数据驱动：testcase/3_VariableManagement/creat_io_variable.yml
+    3）断言：testcase/A3_9_API_Interconnection/post_api.yml
+            testcase/1_EngineeringManagement/data_check(data_clear).yml.yml
+
+
+
